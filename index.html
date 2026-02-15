@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رمضان مبارك 🌙</title>
+<style>
+/* الخطوط والألوان */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+
+body {
+  margin:0;
+  font-family: 'Cairo', sans-serif;
+  background: linear-gradient(to bottom, #0b1120, #111827);
+  color: #fdf6e3;
+  overflow-x: hidden;
+  text-align: center;
+}
+
+.moon {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #f5d76e, #d4af37);
+  position: absolute;
+  top: 50px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: floatMoon 4s ease-in-out infinite alternate;
+}
+
+@keyframes floatMoon {
+  0% { transform: translateX(-50%) translateY(0);}
+  50% { transform: translateX(-50%) translateY(20px);}
+  100% { transform: translateX(-50%) translateY(0);}
+}
+
+h1 {
+  font-size: 3rem;
+  margin-top: 200px;
+  color: #f5d76e;
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px #f5d76e, 0 0 20px #d4af37;}
+  to { text-shadow: 0 0 30px #f5d76e, 0 0 60px #d4af37;}
+}
+
+.stars {
+  position: fixed;
+  top:0; left:0; width:100%; height:100%;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: twinkle 2s infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% {opacity:0.2;}
+  50% {opacity:1;}
+}
+
+button {
+  margin-top: 50px;
+  padding: 15px 30px;
+  border:none;
+  border-radius:12px;
+  font-size:1.2rem;
+  background: linear-gradient(45deg,#f5d76e,#d4af37);
+  color:#0b1120;
+  cursor:pointer;
+  transition:0.3s;
+}
+button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 20px #f5d76e;
+}
+
+/* رسالة متحركة */
+#message {
+  margin-top: 40px;
+  font-size: 2rem;
+  animation: bounce 2s infinite;
+}
+@keyframes bounce {
+  0%, 100% { transform: translateY(0);}
+  50% { transform: translateY(-20px);}
+}
+</style>
+</head>
+<body>
+
+<div class="moon"></div>
+<div class="stars" id="stars"></div>
+
+<h1>رمضان مبارك 🌙</h1>
+
+<div id="message">أتمنى لك صيامًا مقبولًا وأيامًا مباركة!</div>
+
+<button onclick="showSurprise()">اضغط لمفاجأة 🌟</button>
+
+<script>
+// توليد نجوم عشوائية
+const starsContainer = document.getElementById('stars');
+for(let i=0;i<100;i++){
+  const star = document.createElement('div');
+  star.classList.add('star');
+  const size = Math.random()*3+1;
+  star.style.width = size+'px';
+  star.style.height = size+'px';
+  star.style.top = Math.random()*100+'%';
+  star.style.left = Math.random()*100+'%';
+  star.style.animationDuration = (Math.random()*3+1)+'s';
+  starsContainer.appendChild(star);
+}
+
+// رسالة مفاجأة
+function showSurprise(){
+  const msg = document.getElementById('message');
+  msg.innerText = "✨ رمضان كريم لكل أحبائي! ✨";
+  msg.style.color = "#f5d76e";
+  msg.style.fontSize = "2.5rem";
+}
+</script>
+
+</body>
+</html>
